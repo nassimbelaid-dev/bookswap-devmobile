@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "express": "^5.3.0"
+  },
+  "name": "tp1-exo3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "sass:build": "sass --load-path=node_modules --quiet-deps --silence-deprecation=import --no-source-map scss/main.scss styles.css",
+    "sass:watch": "sass --load-path=node_modules --quiet-deps --silence-deprecation=import --no-source-map --watch scss/main.scss:styles.css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

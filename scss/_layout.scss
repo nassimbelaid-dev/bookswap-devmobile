@@ -1,0 +1,72 @@
+// Page structure — Bootstrap breakpoints remain the single reference.
+.site-header {
+  background: $surface;
+  border-bottom: 1px solid $border-color;
+}
+.page-shell {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: $space-fluid;
+}
+.site-header .navbar { gap: .75rem; }
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -.065em;
+}
+.brand-mark {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: .875rem;
+  background: $primary;
+  color: $accent;
+  display: inline-grid;
+  place-items: center;
+}
+.navbar .nav-link { border-radius: 50rem; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.navbar .nav-link:hover, .navbar .nav-link.active { background: $secondary; }
+.navbar-toggler { min-height: 44px; min-width: 44px; border-radius: 50rem; }
+.location-info {
+  display: inline-block;
+  color: $primary;
+  font-size: .8rem;
+  font-weight: 600;
+  background: $secondary;
+  border-radius: 50rem;
+  padding: .45rem .8rem;
+  overflow-wrap: anywhere;
+  max-width: 13rem;
+}
+.location-info:empty { display: none; }
+main.page-shell { padding-block: $space-fluid 3rem; }
+.hero {
+  background: $primary;
+  color: $surface;
+  border-radius: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.5rem, 5vw, 3.75rem);
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  overflow: hidden;
+}
+.hero h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); letter-spacing: -.045em; max-width: 16ch; margin-bottom: .8rem; }
+.hero p { max-width: 49ch; color: #e5e0f5; }
+.hero-kicker { color: $accent; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.hero-decoration { display: none; color: $accent; justify-self: end; width: min(100%, 260px); }
+.catalogue-heading { margin-top: clamp(1.75rem, 4vw, 3rem); }
+.catalogue-heading h2 { font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.025em; }
+.search-bar { max-width: 100%; }
+.search-bar .form-control { min-width: 0; border-radius: 50rem; }
+.books-grid { --bs-gutter-x: clamp(1rem, 2.5vw, 1.5rem); --bs-gutter-y: var(--bs-gutter-x); }
+@include media-breakpoint-up(md) {
+  .hero { grid-template-columns: 1fr minmax(0, .46fr); }
+  .hero-decoration { display: block; }
+  .search-bar { max-width: 26rem; width: 100%; }
+}
+@include media-breakpoint-down(lg) {
+  .navbar .nav-link { padding-inline: .85rem; }
+  .location-info { max-width: 100%; margin: .4rem .85rem; }
+}

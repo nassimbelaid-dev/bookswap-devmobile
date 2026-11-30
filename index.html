@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookSwap - Échange de livres</title>
+
+    <!-- Police web (fallback système si hors ligne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap et thème BookSwap compilés par Sass -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg page-shell" aria-label="Navigation principale">
+            <a class="navbar-brand" href="#" aria-label="BookSwap, accueil">
+                <span class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 4h4c3 0 5 2 5 3 0-1 2-3 5-3h4v15h-4c-3 0-5 2-5 2s-2-2-5-2H3z"/></svg></span>
+                <span>bookswap.</span>
+            </a>
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#menuLinks" aria-controls="menuLinks" aria-expanded="false" aria-label="Afficher le menu"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="menuLinks">
+                <ul class="navbar-nav ms-auto gap-lg-1 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Mes livres</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Messages</a></li>
+                    <li class="nav-item"><button class="nav-link" type="button" data-bs-toggle="modal" data-bs-target="#profileModal">Profil</button></li>
+                    <li class="nav-item"><span id="user-location" class="location-info" aria-live="polite"></span></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main class="page-shell">
+        <section class="hero" aria-labelledby="hero-title">
+            <div>
+                <div class="hero-kicker mb-3">Lire. Partager. Découvrir.</div>
+                <h1 id="hero-title">Les belles histoires se partagent.</h1>
+                <p class="mb-4">Donnez une seconde vie à vos livres et découvrez votre prochaine lecture.</p>
+                <button type="button" class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#shareModal"><span aria-hidden="true">＋</span> Partager un livre</button>
+            </div>
+            <svg class="hero-decoration" viewBox="0 0 250 220" fill="none" aria-hidden="true">
+                <circle cx="125" cy="110" r="100" stroke="#ffffff" stroke-opacity=".12"/>
+                <circle cx="125" cy="110" r="77" stroke="#ffffff" stroke-opacity=".12"/>
+                <g transform="rotate(-12 125 110)"><rect x="63" y="39" width="118" height="148" rx="12" fill="#efecfa"/><rect x="77" y="31" width="118" height="148" rx="12" fill="#ddf47a" stroke="#30265c" stroke-width="2"/><path d="M94 44v120M111 66h62M111 79h42" stroke="#30265c" stroke-width="2.5" stroke-linecap="round"/><path d="M131 111c10-12 23-12 33 0-10 12-23 12-33 0Z" stroke="#30265c" stroke-width="2"/><circle cx="147" cy="111" r="4" fill="#30265c"/></g>
+                <path d="M37 46v22m-11-11h22M210 149v24m-12-12h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </section>
+        <section aria-labelledby="catalogue-title">
+            <div class="catalogue-heading d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div><h2 id="catalogue-title" class="mb-1">À découvrir</h2><p class="text-body-secondary mb-0">Livres disponibles à l’échange</p></div>
+                <div class="search-bar d-flex gap-2" role="search">
+                    <input type="search" id="search" class="form-control" placeholder="Un titre, un auteur…" aria-label="Rechercher par titre ou auteur">
+                    <button class="btn btn-primary btn-icon" type="button" aria-label="Rechercher"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button>
+                </div>
+            </div>
+            <div class="row books-grid"></div>
+        </section>
+    </main>
+
+    <!-- EXO 2 : formulaire Bootstrap responsive -->
+    <div class="modal fade" id="shareModal" tabindex="-1" aria-labelledby="shareTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+            <form id="shareForm" class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="shareTitle">Partager un livre</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <label for="bookTitle" class="form-label">Titre</label>
+                            <input id="bookTitle" name="title" class="form-control" maxlength="150" required>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label for="bookAuthor" class="form-label">Auteur</label>
+                            <input id="bookAuthor" name="author" class="form-control" maxlength="150" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="bookDescription" class="form-label">Description</label>
+                            <textarea id="bookDescription" name="description" class="form-control" rows="3" maxlength="1500" required></textarea>
+                        </div>
+                    </div>
+                    <section class="camera-panel mt-3" id="bookCamera">
+                        <h3 class="fs-6">Photo de couverture</h3>
+                        <div class="form-check mb-2">
+                            <input id="saveCover" class="form-check-input" type="checkbox" checked>
+                            <label for="saveCover" class="form-check-label">Conserver aussi la photo localement</label>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-secondary open-camera" type="button">Prendre une photo</button>
+                            <button class="btn btn-outline-secondary take-photo d-none" type="button" disabled>Capturer</button>
+                            <button class="btn btn-outline-secondary restore-photo d-none" type="button">Réutiliser la photo locale</button>
+                        </div>
+                        <video class="camera-preview d-none" autoplay muted playsinline></video>
+                        <canvas class="camera-preview d-none" aria-label="Photo de couverture capturée"></canvas>
+                        <p class="camera-status small mt-2 mb-0" role="status"></p>
+                    </section>
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="simulateFailure" name="simulateFailure" value="yes">
+                        <label class="form-check-label small" for="simulateFailure">Simuler une réponse Failure (test TP)</label>
+                    </div>
+                    <p id="shareStatus" class="small mt-2 mb-0" role="status"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-primary" id="submitBook">Partager</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- EXO 2, question 5 : le profil utilise la même fonction caméra -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="profileTitle">Photo de profil</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <section id="profileCamera" class="camera-panel">
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-secondary open-camera" type="button">Prendre une photo</button>
+                            <button class="btn btn-outline-secondary take-photo d-none" type="button" disabled>Capturer</button>
+                            <button class="btn btn-outline-secondary restore-photo d-none" type="button">Réutiliser la photo locale</button>
+                        </div>
+                        <video class="camera-preview d-none" autoplay muted playsinline></video>
+                        <canvas class="camera-preview d-none" aria-label="Photo de profil capturée"></canvas>
+                        <p class="camera-status small mt-2 mb-0" role="status"></p>
+                    </section>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Fermer</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS avec alias -->
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Notre JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
