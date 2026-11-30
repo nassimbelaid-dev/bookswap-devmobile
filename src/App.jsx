@@ -1,3 +1,13 @@
+import Header from './components/Header.jsx';
+import Hero from './components/Hero.jsx';
+import Catalogue from './components/Catalogue.jsx';
+
 export default function App() {
-  return <main className="page-shell"><h1>BookSwap — React</h1></main>;
+  return <>
+    <Header />
+    <main className="page-shell">
+      <Hero />
+      <Catalogue />
+    </main>
+  </>;
 }
