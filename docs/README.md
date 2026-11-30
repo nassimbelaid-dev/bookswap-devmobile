@@ -1,17 +1,10 @@
-# Documentation technique — BookSwap
+# Documentation BookSwap
 
-Référence : version `BookSwap-Sass.zip`, avant la migration React. Les fichiers décrivent le code livré, sans modification de l'application.
+Ce dossier distingue deux versions successives. Les documents historiques sont conservés pour comprendre les TP 1/2 et la personnalisation Sass, mais ne doivent pas servir de référence aux chemins ou commandes actuels.
 
-| Document | Contenu |
-| --- | --- |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Structure, bibliothèques, démarrage et flux frontend/backend |
-| [GEOLOCALISATION.md](GEOLOCALISATION.md) | Position, géocodage inverse Nominatim et cache 24 h |
-| [CAMERA.md](CAMERA.md) | Flux vidéo, canvas, capture et factorisation |
-| [STOCKAGE-LOCAL.md](STOCKAGE-LOCAL.md) | LocalStorage, clés, formats et persistance |
-| [PARTAGE-LIVRE.md](PARTAGE-LIVRE.md) | Formulaire Bootstrap, FormData et gestion Success/Failure |
-| [API-BACKEND.md](API-BACKEND.md) | Express, routes, validation et stockage serveur |
-| [CATALOGUE.md](CATALOGUE.md) | Affichage dynamique et grille responsive |
-| [PERSONNALISATION-SASS.md](PERSONNALISATION-SASS.md) | Documentation graphique existante, conservée sans modification |
-| [TESTS-ET-EVOLUTION.md](TESTS-ET-EVOLUTION.md) | Vérifications manuelles, limites et trajectoire React/Ionic |
+| Version | Référence | Documentation |
+|---|---|---|
+| HTML / JavaScript / Bootstrap / Sass | `personnalisation-sass` | [ancienne-version/README.md](ancienne-version/README.md) |
+| React / Vite / Bootstrap / Sass | `migration-react` | [migration-react/README.md](migration-react/README.md) |
 
-Les extraits de code sont sélectionnés pour expliquer les mécanismes ; pour le code intégral, consulter les fichiers sources indiqués dans chaque document.
+**Commencer par la documentation React pour travailler sur le code actuel.** Les extraits correspondent aux archives de projet fournies, pas à d'éventuelles modifications locales postérieures. Les limitations et les étapes Ionic sont identifiées dans les documents React.
