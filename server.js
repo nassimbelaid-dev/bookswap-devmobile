@@ -5,13 +5,6 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const sharedBooks = []; // Stockage en mémoire pour ce TP.
 
-// Conserver l'alias Bootstrap de la série 1.
-app.use('/bootstrap', express.static(path.join(__dirname, 'node_modules/bootstrap/dist')));
-app.use('/assets', express.static(path.join(__dirname, 'assets')));
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
-app.get('/index.html', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
-app.get('/styles.css', (req, res) => res.sendFile(path.join(__dirname, 'styles.css')));
-app.get('/script.js', (req, res) => res.sendFile(path.join(__dirname, 'script.js')));
 app.get('/api/books', (req, res) => res.json(sharedBooks));
 
 // Node 22 : Request.formData() lit le multipart sans dépendance supplémentaire.
@@ -44,8 +37,12 @@ app.post('/api/books', express.raw({type: 'multipart/form-data', limit: '5mb'}),
         res.status(400).json({status: 'Failure', message: 'Impossible de lire les données'});
     }
 });
+// En production, Express sert le build Vite ; en développement Vite sert le frontend.
+app.use(express.static(path.join(__dirname, 'dist')));
+app.get('/', (req, res) => res.status(503).send('Frontend non compilé. Lancez npm run dev ou npm run build.'));
 app.use((error, req, res, next) => {
     if (res.headersSent) return next(error);
     res.status(error.status || 500).json({status: 'Failure', message: 'Erreur de réception des données'});
 });
-app.listen(PORT, () => console.log(`Serveur lancé sur http://localhost:${PORT}`));
+if (require.main === module) app.listen(PORT, () => console.log(`Serveur lancé sur http://localhost:${PORT}`));
+module.exports = app;

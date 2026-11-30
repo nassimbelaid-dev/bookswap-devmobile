@@ -12,8 +12,6 @@
   "scripts": {
     "test": "node --test",
     "start": "node server.js",
-    "sass:build": "sass --load-path=node_modules --quiet-deps --silence-deprecation=import --no-source-map scss/main.scss styles.css",
-    "sass:watch": "sass --load-path=node_modules --quiet-deps --silence-deprecation=import --no-source-map --watch scss/main.scss:styles.css",
     "dev": "vite --host localhost",
     "build": "vite build",
     "preview": "vite preview --host localhost"
@@ -27,6 +25,6 @@
     "@vitejs/plugin-react": "^5.0.0"
   },
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=22.12.0"
   }
 }
