@@ -1,51 +1,54 @@
-// Reusable BookSwap components — Bootstrap owns the base styles.
-.btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; }
-.btn-icon { width: 48px; height: 48px; padding: 0; flex: 0 0 48px; }
-.btn-outline-secondary { // pale lavender is a fill, not a readable outline on white
-  @include button-outline-variant($primary);
+// BookSwap refinements on top of Bootstrap's components and utilities.
+.btn, .form-control { min-height: $touch-target; }
+
+.btn-icon {
+  width: $search-button-size;
+  height: $search-button-size;
 }
-@media (hover: hover) {
-  .btn:not(:disabled):not(.disabled):hover { transform: translateY(-2px); }
-}
-.btn:not(:disabled):not(.disabled):active { transform: translateY(0) scale(.98); }
+
 .btn:focus-visible, .nav-link:focus-visible, .navbar-toggler:focus-visible, .btn-close:focus-visible {
-  outline: 2px solid $primary;
-  outline-offset: 3px;
+  outline: $focus-outline;
+  outline-offset: $focus-offset;
 }
+
 .hero .btn:focus-visible { outline-color: $accent; }
-.book-card { overflow: hidden; transition: transform $motion, box-shadow $motion; }
-@media (hover: hover) {
-  .book-card:hover { transform: translateY(-4px); box-shadow: $box-shadow; }
-}
+
 .book-media {
   margin: .75rem .75rem 0;
-  border-radius: clamp(.75rem, 2vw, 1rem);
-  background: $secondary;
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  padding: 1rem;
+  border-radius: $cover-radius;
+
+  img { height: $cover-height; border-radius: $cover-image-radius; }
 }
-.book-media img { width: 100%; height: clamp(10rem, 23vw, 13rem); object-fit: contain; border-radius: .25rem; }
-.book-card .card-title { color: $primary; letter-spacing: -.025em; }
-.book-card .author { color: $body-secondary-color; font-size: .88rem; font-weight: 600; }
-.book-card .description { font-size: .92rem; overflow-wrap: anywhere; margin-bottom: 0; }
-.book-card .card-title, .book-card .author { overflow-wrap: anywhere; }
-.camera-panel { background: $secondary; border: 1px solid $border-color; border-radius: $radius-fluid; padding: 1rem; }
-.camera-preview { display: block; width: 100%; max-height: 280px; object-fit: contain; background: $body-color; border-radius: $border-radius-sm; margin-top: .75rem; }
-.form-label { font-weight: 600; }
-.form-control { min-height: 44px; }
-.form-check-label { overflow-wrap: anywhere; }
-.modal-content { box-shadow: $box-shadow-lg; }
-.modal-header, .modal-footer { gap: .5rem; }
-.modal-footer .btn { flex: 0 1 auto; }
-.camera-status:not(:empty), #shareStatus:not(:empty) { color: $primary; font-weight: 600; overflow-wrap: anywhere; }
+
+.book-card {
+  .card-title { letter-spacing: -.025em; }
+  .author { font-size: .88rem; }
+  .description { font-size: .92rem; }
+  .card-body { overflow-wrap: anywhere; }
+}
+
+.camera-preview {
+  max-height: $camera-preview-height;
+  margin-top: .75rem;
+}
+
+.form-check-label, .feedback { overflow-wrap: anywhere; }
+
 @include media-breakpoint-down(sm) {
-  .modal-header, .modal-body, .modal-footer { padding: 1rem; }
-  .modal-footer .btn { flex: 1 1 auto; }
-  .camera-panel .btn { max-width: 100%; white-space: normal; }
+  .modal {
+    --#{$prefix}modal-padding: #{$spacer};
+    --#{$prefix}modal-header-padding: #{$spacer};
+    --#{$prefix}modal-header-padding-x: #{$spacer};
+    --#{$prefix}modal-header-padding-y: #{$spacer};
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .btn, .book-card { transition: none !important; }
-  .btn:hover, .btn:active, .book-card:hover { transform: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-card { transition: transform $motion, box-shadow $motion; }
+  @media (hover: hover) {
+    .btn:not(:disabled):not(.disabled):hover { transform: translateY(-2px); }
+    .book-card:hover { transform: translateY(-4px); box-shadow: $box-shadow; }
+  }
+
+  .btn:not(:disabled):not(.disabled):active { transform: scale(.98); }
 }

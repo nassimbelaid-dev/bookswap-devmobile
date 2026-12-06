@@ -34,13 +34,13 @@ const ShareModal = forwardRef(function ShareModal({onShared}, ref) {
   return <div ref={modal.elementRef} className="modal fade" id="shareModal" tabIndex={-1} aria-labelledby="shareTitle" aria-hidden="true">
     <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
       <form ref={formRef} onSubmit={submit} id="shareForm" className="modal-content">
-        <div className="modal-header"><h2 className="modal-title fs-5" id="shareTitle">Partager un livre</h2><button type="button" className="btn-close" onClick={modal.hide} disabled={sending} aria-label="Fermer" /></div>
+        <div className="modal-header gap-2"><h2 className="modal-title fs-5" id="shareTitle">Partager un livre</h2><button type="button" className="btn-close" onClick={modal.hide} disabled={sending} aria-label="Fermer" /></div>
         <div className="modal-body">
           <fieldset disabled={sending}>
             <div className="row g-3">
-              <div className="col-12 col-sm-6"><label htmlFor="bookTitle" className="form-label">Titre</label><input id="bookTitle" name="title" className="form-control" maxLength={150} required /></div>
-              <div className="col-12 col-sm-6"><label htmlFor="bookAuthor" className="form-label">Auteur</label><input id="bookAuthor" name="author" className="form-control" maxLength={150} required /></div>
-              <div className="col-12"><label htmlFor="bookDescription" className="form-label">Description</label><textarea id="bookDescription" name="description" className="form-control" rows={3} maxLength={1500} required /></div>
+              <div className="col-12 col-sm-6"><label htmlFor="bookTitle" className="form-label fw-semibold">Titre</label><input id="bookTitle" name="title" className="form-control" maxLength={150} required /></div>
+              <div className="col-12 col-sm-6"><label htmlFor="bookAuthor" className="form-label fw-semibold">Auteur</label><input id="bookAuthor" name="author" className="form-control" maxLength={150} required /></div>
+              <div className="col-12"><label htmlFor="bookDescription" className="form-label fw-semibold">Description</label><textarea id="bookDescription" name="description" className="form-control" rows={3} maxLength={1500} required /></div>
             </div>
             <CameraPanel camera={camera} label="Photo de couverture capturée" disabled={sending}>
               <h3 className="fs-6">Photo de couverture</h3>
@@ -48,9 +48,9 @@ const ShareModal = forwardRef(function ShareModal({onShared}, ref) {
             </CameraPanel>
             <div className="form-check mt-3"><input className="form-check-input" type="checkbox" id="simulateFailure" name="simulateFailure" value="yes" /><label className="form-check-label small" htmlFor="simulateFailure">Simuler une réponse Failure (test TP)</label></div>
           </fieldset>
-          <p id="shareStatus" className="small mt-2 mb-0" role="status">{status}</p>
+          <p id="shareStatus" className="feedback text-primary fw-semibold small mt-2 mb-0" role="status">{status}</p>
         </div>
-        <div className="modal-footer"><button type="button" className="btn btn-outline-secondary" onClick={modal.hide} disabled={sending}>Annuler</button><button type="submit" className="btn btn-primary" id="submitBook" disabled={sending}>{sending ? 'Envoi...' : 'Partager'}</button></div>
+        <div className="modal-footer gap-2"><button type="button" className="btn btn-outline-primary flex-grow-1 flex-sm-grow-0" onClick={modal.hide} disabled={sending}>Annuler</button><button type="submit" className="btn btn-primary flex-grow-1 flex-sm-grow-0" id="submitBook" disabled={sending}>{sending ? 'Envoi...' : 'Partager'}</button></div>
       </form>
     </div>
   </div>;
