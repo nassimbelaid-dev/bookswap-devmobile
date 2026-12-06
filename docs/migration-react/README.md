@@ -1,5 +1,7 @@
 # BookSwap — Documentation de la migration React
 
+> Archive de cette étape du projet. Pour travailler sur le code actuel, consulter la [documentation finale](../revision-finale/README.md).
+
 **Version de référence :** `BookSwap-React.zip`, branche prévue `migration-react`, avant Ionic/Capacitor. Les chemins de code sont relatifs à la racine du projet. Les extraits sont issus du code livré ou volontairement raccourcis (signalés) pour faciliter l'apprentissage.
 
 ## Parcours de lecture

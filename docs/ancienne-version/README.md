@@ -1,5 +1,7 @@
 # Documentation technique — BookSwap
 
+> Archive de cette étape du projet. Pour travailler sur le code actuel, consulter la [documentation finale](../revision-finale/README.md).
+
 Référence : version `BookSwap-Sass.zip`, avant la migration React. Les fichiers décrivent le code livré, sans modification de l'application.
 
 | Document | Contenu |

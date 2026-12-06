@@ -1,10 +1,11 @@
 # Documentation BookSwap
 
-Ce dossier distingue deux versions successives. Les documents historiques sont conservés pour comprendre les TP 1/2 et la personnalisation Sass, mais ne doivent pas servir de référence aux chemins ou commandes actuels.
+La [documentation finale](revision-finale/README.md) correspond au code actuel. Le guide présente l’architecture, les fonctionnalités et les choix Bootstrap et Sass à partir du code de cette version.
 
-| Version | Référence | Documentation |
-|---|---|---|
-| HTML / JavaScript / Bootstrap / Sass | `personnalisation-sass` | [ancienne-version/README.md](ancienne-version/README.md) |
-| React / Vite / Bootstrap / Sass | `migration-react` | [migration-react/README.md](migration-react/README.md) |
+| Étape du projet | Branche de référence | Documents |
+| --- | --- | --- |
+| Version finale Bootstrap, Sass et React | `refactor/bootstrap-scss-conformite` | [Guide de révision et validation](revision-finale/README.md) |
+| Migration initiale React et Vite | `migration-react` | [Archive de la migration React](migration-react/README.md) |
+| TP HTML, JavaScript et personnalisation Sass | `personnalisation-sass` | [Archive de l’ancienne version](ancienne-version/README.md) |
 
-**Commencer par la documentation React pour travailler sur le code actuel.** Les extraits correspondent aux archives de projet fournies, pas à d'éventuelles modifications locales postérieures. Les limitations et les étapes Ionic sont identifiées dans les documents React.
+Les archives décrivent le code et les commandes de l’étape correspondante.
